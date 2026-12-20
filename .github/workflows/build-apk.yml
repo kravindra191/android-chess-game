@@ -14,7 +14,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unpack Android source
-        run: unzip -o android-chess-src.zip -d .
+        run: |
+          base64 -d android-chess-src.txt > android-chess-src.zip
+          unzip -o android-chess-src.zip -d .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
